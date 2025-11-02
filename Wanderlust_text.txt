@@ -1,0 +1,580 @@
+# 🌍 Wanderlust - Complete Setup Guide
+## With Daily.co Video Calls + Ganache Crypto Payments
+
+---
+
+## 📋 What You'll Get
+
+✅ **Working Features:**
+- User Authentication (Firebase)
+- Real-time Chat (Firebase Firestore)
+- Video & Audio Calls (Daily.co - FREE)
+- Crypto Payments (Ganache Local Blockchain)
+- Transaction History (Stored in Firebase)
+- Token Economy System
+
+---
+
+## 🚀 PART 1: Basic Setup (10 minutes)
+
+### Step 1.1: Install Required Packages
+
+```bash
+# Create project folder
+mkdir wanderlust-app
+cd wanderlust-app
+
+# Install all dependencies
+pip install streamlit
+pip install firebase-admin
+pip install web3
+pip install pandas
+```
+
+**Create requirements.txt:**
+```txt
+streamlit==1.31.0
+firebase-admin==6.4.0
+web3==6.11.3
+pandas==2.1.4
+```
+
+### Step 1.2: Setup Firebase
+
+Follow the same Firebase setup from previous guide:
+
+1. **Create Firebase Project** at https://console.firebase.google.com/
+2. **Enable Authentication** (Email/Password)
+3. **Create Firestore Database** (Test mode)
+4. **Download firebase-credentials.json**
+
+Place `firebase-credentials.json` in your project folder.
+
+---
+
+## 🎥 PART 2: Daily.co Video Call Setup (5 minutes)
+
+### Step 2.1: Create Daily.co Account
+
+1. **Sign Up** at https://dashboard.daily.co/signup
+   - It's 100% FREE
+   - No credit card required
+
+2. **Verify Email** - Check your inbox
+
+3. **Get Your Domain**
+   - After signup, you'll see: `your-domain.daily.co`
+   - Example: `wanderlust-app.daily.co`
+
+### Step 2.2: Configure in Code
+
+Open `wanderlust_app.py` and find this line (around line 125):
+
+```python
+DAILY_DOMAIN = "your-domain.daily.co"  # Replace with your actual domain
+```
+
+**Replace with YOUR domain:**
+```python
+DAILY_DOMAIN = "wanderlust-app.daily.co"  # Use YOUR domain from Daily.co
+```
+
+### Step 2.3: Test Video Calls
+
+That's it! Daily.co works without any API keys for basic usage.
+
+**Features you get FREE:**
+- ✅ Unlimited rooms
+- ✅ 10,000 minutes/month
+- ✅ Up to 200 participants per room
+- ✅ HD video quality
+- ✅ Screen sharing
+- ✅ Recording (optional)
+
+---
+
+## 💰 PART 3: Ganache Blockchain Setup (15 minutes)
+
+### Step 3.1: Install Ganache
+
+**Option A: Ganache GUI (Recommended for beginners)**
+
+1. **Download Ganache:**
+   - Windows/Mac/Linux: https://trufflesuite.com/ganache/
+   - Download and install
+
+2. **Launch Ganache:**
+   - Open Ganache application
+   - Click "Quickstart" (Ethereum)
+   - You'll see 10 accounts with 100 ETH each
+
+**Option B: Ganache CLI (For advanced users)**
+
+```bash
+npm install -g ganache-cli
+ganache-cli
+```
+
+### Step 3.2: Get Your Main Wallet Address
+
+After starting Ganache, you'll see 10 accounts like:
+
+```
+(0) 0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb5 (100 ETH)
+(1) 0x2546BcD3c84621e976D8185a91A922aE77ECEc30 (100 ETH)
+(2) 0xbDA5747bFD65F08deb54cb465eB87D40e51B197E (100 ETH)
+...
+```
+
+**Pick ONE account as YOUR MAIN WALLET:**
+- **Recommended: Use Account (0)** - This is where ALL user payments will go
+- Copy the address: `0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb5`
+- Also note the **RPC Server:** Usually `HTTP://127.0.0.1:7545`
+
+**Users will use OTHER accounts (1, 2, 3, etc.) to send payments to YOUR main wallet!**
+
+### Step 3.3: Configure Your Main Wallet in Code
+
+Open `wanderlust_app.py` and find these lines (around line 33):
+
+```python
+# CONFIGURATION - Update ONLY this value with YOUR wallet address
+GANACHE_URL = "http://127.0.0.1:7545"
+MAIN_WALLET_ADDRESS = "0xYourMainWalletAddressHere"  # ⭐ Replace this!
+```
+
+**Replace with YOUR Account (0):**
+
+```python
+GANACHE_URL = "http://127.0.0.1:7545"
+MAIN_WALLET_ADDRESS = "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb5"  # YOUR address
+```
+
+✅ **That's it!** Users will enter their own wallet addresses and private keys when making payments.
+
+---
+
+## 🏃 PART 4: Running the Application
+
+### Step 4.1: Start Ganache
+
+Make sure Ganache is running:
+- GUI: Open Ganache app → Click "Quickstart"
+- CLI: Run `ganache-cli` in terminal
+
+### Step 4.2: Start Streamlit
+
+```bash
+streamlit run wanderlust_app.py
+```
+
+### Step 4.3: Create Account
+
+1. Open browser at `http://localhost:8501`
+2. Click "Sign Up"
+3. Fill in:
+   - Name: Your name
+   - Email: test@example.com
+   - **Wallet Address:** Use Account (1) from Ganache
+   - Password: test123
+4. Click "Create Account"
+
+You'll get **50 free tokens**!
+
+---
+
+## 💳 PART 5: Testing Crypto Payments
+
+### Step 5.1: Setup Test User Wallet
+
+**For testing, you'll simulate being a user who wants to buy tokens:**
+
+1. **In Ganache, pick ANY other account (not your main wallet)**
+   - Example: Use Account (1), (2), or (3)
+   - Copy the address: `0x2546BcD3c84621e976D8185a91A922aE77ECEc30`
+   - Copy the private key: Click 🔑 icon in Ganache
+
+### Step 5.2: Create User Account
+
+1. **Click "Sign Up"**
+2. Fill in:
+   - Name: Test User
+   - Email: user1@test.com
+   - **Wallet Address:** Paste Account (1) address from Ganache
+   - Password: test123
+3. Click "Create Account"
+
+You'll get **50 free tokens**!
+
+### Step 5.3: Buy Tokens with Crypto
+
+1. **Click "💳 Buy Tokens"**
+2. You should see:
+   - ✅ Connected to Ganache network
+   - Your wallet balance: 100 ETH (from Account 1)
+   - Main wallet balance: 100 ETH (your Account 0)
+
+3. **Choose a package:**
+   - Starter: 50 tokens for 0.01 ETH
+   - Popular: 150 tokens for 0.025 ETH
+   - Premium: 500 tokens for 0.05 ETH
+
+4. **Click "Buy with Crypto"**
+
+5. **Complete payment:**
+   - From Address: (auto-filled with Account 1 address)
+   - Private Key: Paste Account (1) private key from Ganache
+   - Click "✅ Confirm Payment"
+
+6. **Payment Flow:**
+   ```
+   Account (1) [100 ETH] → Sends 0.01 ETH → Account (0) [Your Main Wallet]
+   ```
+
+7. **Watch the result:**
+   - ✅ Payment processed
+   - ✅ Your main wallet receives ETH
+   - ✅ User gets tokens
+   - ✅ Transaction stored in Firebase
+
+### Step 5.4: Verify Payment in Ganache
+
+**Check your Main Wallet (Account 0):**
+- Balance increased: 100 ETH → 100.01 ETH ✅
+- You received the payment!
+
+**Check User Wallet (Account 1):**
+- Balance decreased: 100 ETH → 99.99 ETH
+- (Slightly less due to gas fees)
+
+**View Transaction:**
+- Go to "Transactions" tab in Ganache
+- See the transaction from Account (1) to Account (0)
+
+### Step 5.5: Test with Multiple Users
+
+**Create another user with different wallet:**
+
+1. Sign up with Account (2) from Ganache
+2. Buy tokens
+3. Check your main wallet - balance increases again!
+
+**Result:**
+```
+Initial: Account (0) = 100 ETH
+After User 1: Account (0) = 100.01 ETH
+After User 2: Account (0) = 100.035 ETH
+After User 3: Account (0) = 100.06 ETH
+... and so on!
+```
+
+✅ **All payments go to YOUR main wallet!**
+
+**In Ganache:**
+- Go to "Transactions" tab
+- You'll see your transaction with:
+  - From: Your test wallet
+  - To: Main wallet
+  - Value: ETH amount
+
+**In App:**
+- Click "📜 Transactions" in sidebar
+- See your transaction history
+- Click "View" to see full details
+
+**In Firebase Console:**
+- Go to Firestore Database
+- Open "transactions" collection
+- See your transaction stored with:
+  - tx_hash
+  - from_address
+  - to_address
+  - amount_eth
+  - tokens_purchased
+  - timestamp
+
+---
+
+## 🎥 PART 6: Testing Video/Audio Calls
+
+### Step 6.1: Create a Group
+
+1. Click "➕ Create Group" (costs 20 tokens)
+2. Fill in details:
+   - Name: "Test Group"
+   - City: "Mumbai"
+   - Description: "Testing video calls"
+3. Click "Create Group"
+
+### Step 6.2: Start Video Call
+
+1. Open the group you created
+2. Click "📹 Video Call" button
+3. Allow camera/microphone permissions
+4. You'll see the Daily.co video interface
+
+### Step 6.3: Test with Multiple Users
+
+**Option 1: Same Computer**
+```bash
+# Open in incognito/private window
+# Create another account
+# Join the same group
+# Both users can video call
+```
+
+**Option 2: Different Devices**
+```bash
+# Find your local IP: ipconfig (Windows) or ifconfig (Mac/Linux)
+# Share link: http://192.168.x.x:8501
+# Friends on same WiFi can access
+```
+
+---
+
+## 📊 Database Structure
+
+Your Firebase Firestore will have:
+
+```
+firestore/
+│
+├── users/
+│   └── {userId}/
+│       ├── name
+│       ├── email
+│       ├── tokens
+│       ├── wallet_address  ← NEW
+│       ├── created_at
+│       ├── joined_groups
+│       └── created_groups
+│
+├── groups/
+│   └── {groupId}/
+│       ├── name
+│       ├── description
+│       ├── members
+│       └── messages/
+│           └── {messageId}/
+│               ├── sender_name
+│               ├── message
+│               └── timestamp
+│
+└── transactions/  ← NEW
+    └── {transactionId}/
+        ├── user_id
+        ├── tx_hash  ← Blockchain transaction hash
+        ├── from_address
+        ├── to_address
+        ├── amount_eth
+        ├── tokens_purchased
+        ├── package_name
+        ├── status
+        └── timestamp
+```
+
+---
+
+## 🎯 Complete Testing Checklist
+
+### ✅ Authentication
+- [ ] Create account
+- [ ] Login
+- [ ] Logout
+
+### ✅ Token System
+- [ ] Start with 50 free tokens
+- [ ] Create group (costs 20 tokens)
+- [ ] Join group (costs 10+ tokens)
+
+### ✅ Crypto Payments
+- [ ] Ganache is running
+- [ ] Connected to network
+- [ ] See wallet balance
+- [ ] Buy tokens with ETH
+- [ ] Transaction successful
+- [ ] Tokens added
+- [ ] Transaction stored in Firebase
+
+### ✅ Video Calls
+- [ ] Daily.co domain configured
+- [ ] Start video call
+- [ ] Camera/mic working
+- [ ] Can see other users
+- [ ] Screen sharing works
+- [ ] End call
+
+### ✅ Chat
+- [ ] Send messages
+- [ ] Messages persist after refresh
+- [ ] Multiple users can chat
+
+---
+
+## 🔧 Configuration Quick Reference
+
+### File: `wanderlust_app.py`
+
+**Line ~33 - Ganache Config (ONLY THIS!):**
+```python
+GANACHE_URL = "http://127.0.0.1:7545"
+
+# ⭐ YOUR MAIN WALLET - All payments come here
+MAIN_WALLET_ADDRESS = "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb5"  # Account (0) from Ganache
+```
+
+**That's it! No need to configure test wallets.**
+
+Users will provide their own:
+- Wallet addresses during signup (optional)
+- Private keys when making payments
+
+**Line ~125 - Daily.co Config:**
+```python
+DAILY_DOMAIN = "your-domain.daily.co"  # From Daily.co dashboard
+```
+
+---
+
+## 💡 How It All Works
+
+### Payment Flow (Simplified):
+```
+1. User signs up with THEIR wallet address (any Ganache account except yours)
+2. User clicks "Buy Tokens"
+3. User enters THEIR private key
+4. App sends transaction: USER WALLET → YOUR MAIN WALLET
+5. Ganache processes transaction
+6. ETH transferred to YOUR wallet ✅
+7. User gets tokens ✅
+8. Transaction stored in Firebase ✅
+```
+
+### Example with 3 Users:
+```
+Your Main Wallet (Account 0): 0x742d... 
+├── Initial Balance: 100 ETH
+│
+├── User 1 (Account 1): 0x254b... 
+│   └── Buys 50 tokens for 0.01 ETH
+│   └── Your balance: 100.01 ETH ✅
+│
+├── User 2 (Account 2): 0xbDA5...
+│   └── Buys 150 tokens for 0.025 ETH  
+│   └── Your balance: 100.035 ETH ✅
+│
+└── User 3 (Account 3): 0x1f7a...
+    └── Buys 500 tokens for 0.05 ETH
+    └── Your balance: 100.085 ETH ✅
+
+ALL PAYMENTS GO TO YOUR MAIN WALLET!
+```
+
+### Video Call Flow:
+```
+1. User clicks "Video Call"
+2. App generates unique Daily.co room URL
+3. Daily.co iframe embedded
+4. Users join same room
+5. Daily.co handles all WebRTC
+6. Multiple users can join
+```
+
+---
+
+## 🚨 Troubleshooting
+
+### Issue: "Not connected to Ganache"
+
+**Solution:**
+1. Check Ganache is running
+2. Verify RPC URL: `http://127.0.0.1:7545`
+3. Restart Ganache
+4. Refresh app
+
+### Issue: "Payment failed"
+
+**Solution:**
+1. Check wallet has sufficient ETH
+2. Verify private key is correct
+3. Ensure Ganache is running
+4. Check gas price settings
+
+### Issue: "Video call not loading"
+
+**Solution:**
+1. Verify Daily.co domain is correct
+2. Check internet connection
+3. Allow camera/microphone permissions
+4. Try different browser
+
+### Issue: "Transaction not showing in history"
+
+**Solution:**
+1. Check Firebase Firestore rules
+2. Verify transaction was successful
+3. Refresh the page
+4. Check Firebase Console
+
+---
+
+## 💰 Cost Breakdown
+
+| Service | Free Tier | What You Get | Cost |
+|---------|-----------|--------------|------|
+| **Firebase Auth** | Unlimited | User accounts | **FREE** |
+| **Firestore** | 1GB, 50K reads, 20K writes/day | Database | **FREE** |
+| **Daily.co** | 10,000 minutes/month | Video calls | **FREE** |
+| **Ganache** | Unlimited | Local blockchain | **FREE** |
+| **Streamlit** | Local hosting | Web app | **FREE** |
+
+**Total Cost: ₹0 (100% FREE for development)**
+
+---
+
+## 🎉 Success Criteria
+
+You've successfully set up everything when:
+
+✅ Ganache shows transactions
+✅ Firebase stores user data, messages, and transactions
+✅ Daily.co video calls work
+✅ Users can buy tokens with ETH
+✅ Chat messages persist
+✅ Transaction history displays
+
+---
+
+## 📚 Additional Resources
+
+- **Daily.co Docs:** https://docs.daily.co/
+- **Web3.py Docs:** https://web3py.readthedocs.io/
+- **Ganache Docs:** https://trufflesuite.com/docs/ganache/
+- **Firebase Docs:** https://firebase.google.com/docs
+
+---
+
+## 🚀 Next Steps
+
+1. **Production Blockchain:** Replace Ganache with Ethereum Testnet (Goerli/Sepolia)
+2. **Real Payments:** Integrate MetaMask for user wallets
+3. **Enhanced Calls:** Add screen sharing, recording features
+4. **Notifications:** Email/push notifications for messages
+5. **Mobile App:** Build React Native version
+
+---
+
+## 🎯 Quick Start Commands
+
+```bash
+# Terminal 1: Start Ganache
+# Open Ganache GUI or run: ganache-cli
+
+# Terminal 2: Start Streamlit
+streamlit run wanderlust_app.py
+
+# Browser: Open app
+# http://localhost:8501
+```
+
+**That's it! You're ready to go! 🎊**
